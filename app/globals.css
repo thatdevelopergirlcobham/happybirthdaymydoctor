@@ -1,26 +1,312 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-night: #2a0814;
+  --color-burgundy: #470f24;
+  --color-wine: #74193a;
+  --color-rosy: #cf5c79;
+  --color-blush: #f5cfd3;
+  --color-petal: #fbe4e4;
+  --color-cream: #fff5ee;
+  --color-gold: #cfa254;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fell), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-hand: var(--font-pen), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-night);
+  scroll-behavior: smooth;
+}
+
+html:has(dialog[open]),
+html:has([data-opening]) {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-petal);
+  color: var(--color-burgundy);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+/* A scalloped top edge, so each section overlaps the last like a page trim. */
+.scalloped {
+  position: relative;
+}
+.scalloped::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -15px;
+  height: 16px;
+  background: inherit;
+  mask: radial-gradient(circle at 50% 100%, #000 15px, transparent 15.6px)
+    center top / 32px 16px repeat-x;
+}
+
+/* Film grain, as a still texture */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .88 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* ---------- The opening ---------- */
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  animation: word-in 1.5s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.18em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.show-all .word {
+  animation-delay: 0s !important;
+  animation-duration: 0.7s;
+}
+
+.glow {
+  animation: breathe 9s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+.reveal-portrait {
+  animation: portrait-in 5.5s cubic-bezier(0.16, 0.7, 0.2, 1) both;
+}
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: scale(1.14);
+    filter: brightness(0.15) blur(12px);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1) blur(0);
+  }
+}
+.portrait-mask {
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+}
+@media (min-width: 768px) {
+  .portrait-mask {
+    mask-image: linear-gradient(to left, #000 58%, transparent 98%);
+  }
+}
+
+.ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  height: 46vmax;
+  margin: -23vmax 0 0 -75vmax;
+  border: 1.5px solid rgb(245 207 211 / 0.4);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 12s cubic-bezier(0.1, 0.5, 0.5, 1) infinite;
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0.02);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.title-in {
+  animation: title-in 3.4s cubic-bezier(0.16, 0.7, 0.2, 1) 0.6s both;
+}
+@keyframes title-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.32em;
+    filter: blur(10px);
+  }
+}
+.reflection {
+  transform: scaleY(-1);
+  mask-image: linear-gradient(to top, rgb(0 0 0 / 0.38), transparent 62%);
+}
+
+/* "Me" and "you" start far apart and end up side by side. */
+.drift-left,
+.drift-right,
+.drift-mid {
+  animation: drift 4.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both;
+}
+.drift-left {
+  --from: -22vw;
+}
+.drift-right {
+  --from: 22vw;
+}
+.drift-mid {
+  --from: 0;
+  animation-delay: 1.8s;
+}
+@keyframes drift {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+/* A small hello to a certain pair of bumblebee tights. */
+.bee-ribbon {
+  background: repeating-linear-gradient(
+    90deg,
+    #17090d 0 16px,
+    #eebc3f 16px 32px
+  );
+  transform-origin: left;
+  animation: ribbon-in 2.8s cubic-bezier(0.6, 0, 0.2, 1) 1.8s both;
+}
+@keyframes ribbon-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- Petals ---------- */
+
+.petal {
+  border-radius: 90% 8% 90% 40%;
+  background: linear-gradient(135deg, #f7b9c3, #d9768d);
+}
+.falling {
+  position: absolute;
+  top: -6%;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--sway), 108svh, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+/* ---------- Paper ---------- */
+
+.paper-lined {
+  background: repeating-linear-gradient(
+      transparent 0 1.72rem,
+      rgb(116 25 58 / 0.16) 1.72rem 1.78rem
+    ),
+    var(--color-cream);
+}
+/* No shadow here on purpose. A drop-shadow filter on this tilted paper made
+   Chrome stop drawing the words next to the picture. */
+.paper-receipt {
+  --cut: 7px;
+  background:
+    linear-gradient(#fff 0 0) top / 100% calc(100% - var(--cut)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #fff 1deg 89deg, #0000 90deg)
+      bottom left / calc(2 * var(--cut)) var(--cut) repeat-x;
+}
+.tape {
+  background: rgb(207 162 84 / 0.48);
+  clip-path: polygon(
+    0 0, 4% 20%, 0 40%, 4% 60%, 0 80%, 4% 100%,
+    96% 100%, 100% 80%, 96% 60%, 100% 40%, 96% 20%, 100% 0
+  );
+}
+
+/* ---------- Dialogs ---------- */
+
+dialog {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgb(42 8 20 / 0.82);
+  animation: backdrop-in 0.4s both;
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .falling,
+  .ripple {
+    display: none;
+  }
 }

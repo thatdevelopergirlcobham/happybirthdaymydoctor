@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# For Mary, on her 20th
 
-## Getting Started
+A birthday website from Dawn: a three-chapter opening, a letter, a scrapbook, gifts and a white coat.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The video gift and the "Press play" section stay hidden until you add videos.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Add photos and videos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Drop files into these folders. They show up by themselves (rebuild or redeploy if the site is already live).
 
-## Learn More
+| What | Where | File types |
+| --- | --- | --- |
+| Main portrait (first file is used) | `public/birthday/hero/` | jpg, png, webp, avif |
+| Scrapbook photos | `public/birthday/photos/` | jpg, png, webp, avif |
+| Videos for "Press play" | `public/birthday/videos/` | mp4 (best), webm, mov |
+| Videos inside the scrapbook | `public/birthday/videos/memory-anything.mp4` | same |
+| Background music | `public/birthday/music/bgsound.m4a` | m4a, mp3 |
+| The video gift | `public/birthday/videos/gift.mp4` | same |
 
-To learn more about Next.js, take a look at the following resources:
+- iPhone HEIC photos will not show. Export them as JPG first.
+- For a video cover, put a picture with the same name beside it: `gift.mp4` and `gift.jpg`.
+- Photos show in file name order: `01-beach.jpg`, `02-school.jpg`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Change the words
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Everything written on the site is in `lib/birthday/content.ts`: the opening, letter, captions, gifts, love notes and the ending. Captions, dates and intros go in `photoDetails` and `videoDetails`, by file name.
 
-## Deploy on Vercel
+The pace of the opening is set at the top of `components/birthday/Opening.tsx`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Privacy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site asks search engines not to list it, but anyone with the link can open it.
